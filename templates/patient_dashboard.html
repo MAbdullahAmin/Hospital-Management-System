@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>HMS Patient</h2>
+
+        <a href="/patient_dashboard">Dashboard</a>
+        <a href="/profile">My Profile</a>
+        <a href="/doctors">View Doctors</a>
+        <a href="/book_appointment">Book Appointment</a>
+        <a href="/my_appointments">My Appointments</a>
+        <a href="/logout">Logout</a>
+    </aside>
+
+    <main class="content">
+
+        <h1>Patient Dashboard</h1>
+        <h2>Welcome, {{ patient.name }}</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Patient ID</h3>
+                <p>{{ patient.id }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Name</h3>
+                <p>{{ patient.name }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Phone</h3>
+                <p>{{ patient.phone }}</p>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

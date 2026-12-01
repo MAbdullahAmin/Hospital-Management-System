@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Patient Registration</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <input type="text" name="name"
+               placeholder="Enter Full Name" required>
+
+        <input type="number" name="age"
+               placeholder="Enter Age" min="1" required>
+
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <input type="text" name="phone"
+               placeholder="Enter Phone Number" required>
+
+        <input type="password" name="password"
+               placeholder="Create Password" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>Already registered? <a href="/patient_login">Login</a></p>
+
+</div>
+
+</body>
+</html>

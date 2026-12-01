@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Book Appointment</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Select Doctor</label>
+
+        <select name="doctor_id" required>
+            <option value="">Choose Doctor</option>
+
+            {% for doctor in doctors %}
+            <option value="{{ doctor.id }}">
+                {{ doctor.name }} - {{ doctor.specialization }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Appointment Date</label>
+
+        <input type="date" name="date" required>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+
+    <a href="/patient_dashboard" class="back">Back</a>
+
+</div>
+
+</body>
+</html>

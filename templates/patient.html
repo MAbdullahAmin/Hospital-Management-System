@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Patient Portal</h1>
+    <p>Welcome Patient</p>
+
+    <div class="buttons">
+        <a href="{{ url_for('register') }}" class="btn">Patient Registration</a>
+        <a href="{{ url_for('patient_login') }}" class="btn">Patient Login</a>
+    </div>
+
+    <a href="/" class="back">Back to Home</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #dff6f0, #dceeff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    padding: 40px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+h1 {
+    color: #087e8b;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn {
+    background: #087e8b;
+    color: white;
+    padding: 14px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #065c66;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #087e8b;
+    text-decoration: none;
+}
+
+/* Registered Patients Page */
+.patients-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+.patients-container h1 {
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+.patients-container .subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+.patients-container .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: #2563eb;
+}
+.patients-container .table-wrapper {
+    overflow-x: auto;
+}
+.patients-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.patients-container th,
+.patients-container td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+.patients-container th {
+    background: #f8fafc;
+    color: #475569;
+}
+.patients-container tr:hover {
+    background: #f8fafc;
+}
+.patients-container .empty-state {
+    text-align: center;
+    padding: 40px;
+    background: #f8fafc;
+    border-radius: 10px;
+    color: #64748b;
+}
+@media (max-width: 700px) {
+    .patients-container {
+        margin: 20px;
+        padding: 15px;
+    }
+    .patients-container th,
+    .patients-container td {
+        padding: 10px;
+    }
+}

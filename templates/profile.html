@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>My Profile</h1>
+
+    <div class="profile">
+
+        <p><strong>Patient ID:</strong> {{ user.id }}</p>
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Age:</strong> {{ user.age }}</p>
+        <p><strong>Gender:</strong> {{ user.gender }}</p>
+        <p><strong>Phone:</strong> {{ user.phone }}</p>
+
+    </div>
+
+    <a href="/patient_dashboard" class="btn">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

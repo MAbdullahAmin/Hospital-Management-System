@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Doctors</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container wide">
+
+    <h1>Available Doctors</h1>
+
+    <table>
+        <tr>
+            <th>Doctor ID</th>
+            <th>Name</th>
+            <th>Specialization</th>
+        </tr>
+
+        {% for doctor in doctors %}
+        <tr>
+            <td>{{ doctor.id }}</td>
+            <td>{{ doctor.name }}</td>
+            <td>{{ doctor.specialization }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No doctors available.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="/patient_dashboard" class="btn">Back</a>
+
+</div>
+
+</body>
+</html>

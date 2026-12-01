@@ -264,3 +264,161 @@ def view_patients():
 
 
 # DOCTOR APPOINTMENTS
+def doctor_appointments(doctor):
+
+    cursor.execute("""
+    SELECT appointments.id, patients.name,
+           appointments.date, appointments.status
+    FROM appointments
+    JOIN patients ON appointments.patient_id = patients.id
+    WHERE appointments.doctor_id=?
+    """, (doctor[0],))
+
+    records = cursor.fetchall()
+
+    print("\n===== MY APPOINTMENTS =====")
+
+    if not records:
+        print("No appointments found.")
+
+    for record in records:
+        print("Appointment ID:", record[0])
+        print("Patient:", record[1])
+        print("Date:", record[2])
+        print("Status:", record[3])
+        print("----------------------")
+
+
+# UPDATE APPOINTMENT STATUS
+def update_appointment(doctor):
+
+    doctor_appointments(doctor)
+
+    try:
+        appointment_id = int(input("Enter Appointment ID: "))
+    except ValueError:
+        print("Invalid ID!")
+        return
+
+    cursor.execute("""
+    SELECT id FROM appointments
+    WHERE id=? AND doctor_id=?
+    """, (appointment_id, doctor[0]))
+
+    if not cursor.fetchone():
+        print("Appointment not found!")
+        return
+
+    print("1. Approved")
+    print("2. Rejected")
+    print("3. Completed")
+
+    choice = input("Choose New Status: ")
+
+    statuses = {
+        "1": "Approved",
+        "2": "Rejected",
+        "3": "Completed"
+    }
+
+    if choice in statuses:
+
+        cursor.execute("""
+        UPDATE appointments
+        SET status=?
+        WHERE id=? AND doctor_id=?
+        """, (statuses[choice], appointment_id, doctor[0]))
+
+        conn.commit()
+
+        print("Appointment status updated!")
+
+    else:
+        print("Invalid Choice!")
+
+
+# DOCTOR MENU
+def doctor_menu(doctor):
+
+    while True:
+
+        print("\n===== DOCTOR DASHBOARD =====")
+        print("1. View My Profile")
+        print("2. View All Patients")
+        print("3. View My Appointments")
+        print("4. Update Appointment Status")
+        print("5. Logout")
+
+        choice = input("Enter Choice: ")
+
+        if choice == "1":
+
+            print("\nDoctor ID:", doctor[0])
+            print("Name:", doctor[1])
+            print("Specialization:", doctor[2])
+
+        elif choice == "2":
+            view_patients()
+
+        elif choice == "3":
+            doctor_appointments(doctor)
+
+        elif choice == "4":
+            update_appointment(doctor)
+
+        elif choice == "5":
+            break
+
+        else:
+            print("Invalid Choice!")
+
+
+# MAIN MENU
+def main():
+
+    while True:
+
+        print("\n================================")
+        print("     HOSPITAL MANAGEMENT SYSTEM")
+        print("================================")
+
+        print("1. Patient")
+        print("2. Doctor")
+        print("3. Exit")
+
+        choice = input("Choose Your Role: ")
+
+        if choice == "1":
+
+            print("\n1. Register")
+            print("2. Login")
+
+            option = input("Enter Choice: ")
+
+            if option == "1":
+                patient_register()
+
+            elif option == "2":
+                patient_login()
+
+            else:
+                print("Invalid Choice!")
+
+        elif choice == "2":
+            doctor_login()
+
+        elif choice == "3":
+            print("Thank you for using Hospital Management System!")
+            break
+
+        else:
+            print("Invalid Choice!")
+
+
+# RUN PROGRAM
+try:
+    main()
+finally:
+    conn.close()
+if __name__ == "__main__":
+    main()
